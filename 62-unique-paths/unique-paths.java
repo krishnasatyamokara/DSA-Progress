@@ -1,44 +1,37 @@
+// class Solution {
+//     public int uniquePaths(int m, int n) {
+//         int[][] dp = new int[m][n];
+//         for(int i=0;i<m;i++){
+//             for(int j=0;j<n;j++){
+//                 if(i==0 && j==0){
+//                     dp[i][j] = 1;
+//                 }else{
+//                     int left = 0;
+//                     int top = 0;
+//                     if(i>0) left = dp[i-1][j];
+//                     if(j>0) top = dp[i][j-1];
+//                     dp[i][j] = left+top;
+//                 }
+//             }
+//         }
+//         return dp[m-1][n-1];
+//     }
+// }
+
+// space optimization
+import java.util.Arrays;
+
 class Solution {
     public int uniquePaths(int m, int n) {
-        // Create a memoization table to store computed results
-        int[][] memo = new int[m][n];
-        
-        // Initialize the memoization table with -1 to indicate uncomputed results
-        for (int i = 0; i < m; i++) {
-            Arrays.fill(memo[i], -1);
+        int[] dp = new int[n];
+        Arrays.fill(dp, 1);
+
+        for (int i = 1; i < m; i++) {
+            for (int j = 1; j < n; j++) {
+                dp[j] += dp[j - 1];
+            }
         }
-        
-        // Call the recursive function to compute unique paths
-        return uniquePathsRecursive(0, 0, m, n, memo);
-    }
-    
-    public int uniquePathsRecursive(int x, int y, int m, int n, int[][] memo) {
-        // If we reach the destination (bottom-right corner), return 1
-        if (x == m - 1 && y == n - 1) {
-            return 1;
-        }
-        
-        // If we have already computed the result for this cell, return it from the memo table
-        if (memo[x][y] != -1) {
-            return memo[x][y];
-        }
-        
-        // Calculate the number of unique paths by moving right and down
-        int rightPaths = 0;
-        int downPaths = 0;
-        
-        // Check if it's valid to move right
-        if (x < m - 1) {
-            rightPaths = uniquePathsRecursive(x + 1, y, m, n, memo);
-        }
-        
-        // Check if it's valid to move down
-        if (y < n - 1) {
-            downPaths = uniquePathsRecursive(x, y + 1, m, n, memo);
-        }
-        
-        // Store the result in the memo table and return it
-        memo[x][y] = rightPaths + downPaths;
-        return memo[x][y];
+
+        return dp[n - 1];
     }
 }
