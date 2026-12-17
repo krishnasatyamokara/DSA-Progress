@@ -14,33 +14,55 @@
 // }
 
 
+// dp withoutn space optimization
+// class Solution {
+//     public int maxProfit(int[] prices) {
+
+//         int n = prices.length;
+
+//         int[][] dp = new int[n][2];
+
+//         // Base condition
+//         dp[0][0] = 0;           // Not holding stock
+//         dp[0][1] = -prices[0];  // Holding stock
+
+//         for (int i = 1; i < n; i++) {
+
+//             // Not holding a stock
+//             dp[i][0] = Math.max(
+//                 dp[i - 1][0],
+//                 dp[i - 1][1] + prices[i]
+//             );
+
+//             // Holding a stock
+//             dp[i][1] = Math.max(
+//                 dp[i - 1][1],
+//                 dp[i - 1][0] - prices[i]
+//             );
+//         }
+
+//         return dp[n - 1][0];
+//     }
+// }
+
+
 
 class Solution {
     public int maxProfit(int[] prices) {
 
-        int n = prices.length;
+        int hold = -prices[0];
+        int cash = 0;
 
-        int[][] dp = new int[n][2];
+        for (int i = 1; i < prices.length; i++) {
 
-        // Base condition
-        dp[0][0] = 0;           // Not holding stock
-        dp[0][1] = -prices[0];  // Holding stock
+            int prevHold = hold;
+            int prevCash = cash;
 
-        for (int i = 1; i < n; i++) {
+            hold = Math.max(prevHold, prevCash - prices[i]);
 
-            // Not holding a stock
-            dp[i][0] = Math.max(
-                dp[i - 1][0],
-                dp[i - 1][1] + prices[i]
-            );
-
-            // Holding a stock
-            dp[i][1] = Math.max(
-                dp[i - 1][1],
-                dp[i - 1][0] - prices[i]
-            );
+            cash = Math.max(prevCash, prevHold + prices[i]);
         }
 
-        return dp[n - 1][0];
+        return cash;
     }
 }
