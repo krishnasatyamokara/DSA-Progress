@@ -47,22 +47,33 @@
 
 
 
+
 class Solution {
     public int maxProfit(int[] prices) {
 
-        int hold = -prices[0];
-        int cash = 0;
+        int[] prev = new int[2];
+        int[] curr = new int[2];
+
+        prev[0] = 0;
+        prev[1] = -prices[0];
 
         for (int i = 1; i < prices.length; i++) {
 
-            int prevHold = hold;
-            int prevCash = cash;
+            curr[0] = Math.max(
+                prev[0],
+                prev[1] + prices[i]
+            );
 
-            hold = Math.max(prevHold, prevCash - prices[i]);
+            curr[1] = Math.max(
+                prev[1],
+                prev[0] - prices[i]
+            );
 
-            cash = Math.max(prevCash, prevHold + prices[i]);
+            prev[0] = curr[0];
+            prev[1] = curr[1];
         }
 
-        return cash;
+        return prev[0];
     }
 }
+
