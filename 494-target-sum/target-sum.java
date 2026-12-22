@@ -1,43 +1,43 @@
-import java.util.Arrays;
-
 class Solution {
-    public int calculate(int idx, int[] nums, int target, int[][] dp) {
-        // Base case: reached index 0
-        if (idx == 0) {
-            if (target == 0 && nums[0] == 0) return 2;
-            if (target == 0 || target == nums[0]) return 1;
-            return 0;
-        }
-
-        if (dp[idx][target] != -1) return dp[idx][target];
-
-        int notPick = calculate(idx - 1, nums, target, dp);
-        int pick = 0;
-        if (nums[idx] <= target) {
-            pick = calculate(idx - 1, nums, target - nums[idx], dp);
-        }
-
-        return dp[idx][target] = notPick + pick;
-    }
-
     public int findTargetSumWays(int[] nums, int target) {
         int totSum = 0;
-        for (int i : nums) {
-            totSum += i;
+        for (int num : nums) {
+            totSum += num;
         }
 
-        // Must be non-negative and even
         if (totSum - target < 0 || (totSum - target) % 2 != 0) {
             return 0;
         }
 
         int s2 = (totSum - target) / 2;
         int n = nums.length;
-        int[][] dp = new int[n][s2 + 1];
-        for (int[] row : dp) {
-            Arrays.fill(row, -1);
+        int[] prev = new int[s2 + 1];
+
+        // 1. Base case initialization (idx == 0)
+        if (nums[0] == 0) {
+            prev[0] = 2; // 2 ways: pick 0 or not pick 0
+        } else {
+            prev[0] = 1; // 1 way: not pick nums[0]
         }
 
-        return calculate(n - 1, nums, s2, dp);
+        if (nums[0] != 0 && nums[0] <= s2) {
+            prev[nums[0]] = 1; // 1 way: pick nums[0]
+        }
+
+        // 2. Space-optimized DP transition
+        for (int idx = 1; idx < n; idx++) {
+            int[] cur = new int[s2 + 1];
+            for (int t = 0; t <= s2; t++) {
+                int notPick = prev[t];
+                int pick = 0;
+                if (nums[idx] <= t) {
+                    pick = prev[t - nums[idx]];
+                }
+                cur[t] = notPick + pick;
+            }
+            prev = cur;
+        }
+
+        return prev[s2];
     }
 }
