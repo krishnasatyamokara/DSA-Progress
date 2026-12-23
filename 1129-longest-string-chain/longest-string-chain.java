@@ -1,23 +1,21 @@
 class Solution {
-    // Helper function to check if s2 is a predecessor of s1 (s1 has 1 extra char)
     private boolean compare(String s1, String s2) {
         if (s1.length() != s2.length() + 1) {
             return false;
         }
         
-        int first = 0;  // Pointer for longer string (s1)
-        int second = 0; // Pointer for shorter string (s2)
+        int first = 0; 
+        int second = 0; 
         
         while (first < s1.length()) {
             if (second < s2.length() && s1.charAt(first) == s2.charAt(second)) {
                 first++;
                 second++;
             } else {
-                first++; // Skip the 1 mismatched character in s1
+                first++; 
             }
         }
         
-        // Valid only if both pointers reached the exact end of their strings
         return first == s1.length() && second == s2.length();
     }
 
@@ -27,7 +25,6 @@ class Solution {
         // Step 1: Sort the array by string length
         Arrays.sort(words, Comparator.comparingInt(String::length));
         
-        // Step 2: Standard LIS tabulation array
         int[] dp = new int[n];
         Arrays.fill(dp, 1);
         
