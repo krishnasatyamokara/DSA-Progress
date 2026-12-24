@@ -2,7 +2,6 @@ class Solution {
     public int minCut(String s) {
         int n = s.length();
         
-        // 1. Precompute all palindromes in O(N^2)
         boolean[][] isPal = new boolean[n][n];
         for (int i = n - 1; i >= 0; i--) {
             for (int j = i; j < n; j++) {
@@ -12,7 +11,6 @@ class Solution {
             }
         }
 
-        // 2. Your exact DP logic using O(1) palindrome checks
         int[] dp = new int[n + 1];
         for (int i = n - 1; i >= 0; i--) {
             int minCost = Integer.MAX_VALUE;
